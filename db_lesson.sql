@@ -130,26 +130,32 @@ ORDER BY
 
 -- Q9.開発部に所属している女性の平均年齢を取得してください。
    -- 開発部 = department_id 2
-      カラム名はaverage_ageとなるようにしましょう
+   -- カラム名はaverage_ageとなるようにしましょう
 
 SELECT AVG(age) AS average_age
 FROM people
 WHERE
+  `gender` = 2
+AND
   `department_id` = 2;
 
 
 -- Q10. 名前と部署名とその人が提出した日報の内容を同時に取得してください。
     -- （日報を提出していない人は含めない）
 
-SELECT 
-  p.name, 
-  p.department_id, 
-  r.content 
-FROM 
-  people p
-INNER JOIN 
-  reports r
-ON 
+SELECT
+  p.name,
+  d.name AS department_name,
+  r.content
+FROM
+  people AS p
+INNER JOIN
+  departments AS d
+ON
+  p.department_id = d.department_id
+INNER JOIN
+  reports AS r
+ON
   p.person_id = r.person_id;
 
 
